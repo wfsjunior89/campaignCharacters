@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@layer base {
+  body {
+    @apply bg-darkbg text-parchment font-body;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-stone-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold-dark rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold;
+  }
+}
+
+@layer components {
+  .card-fantasy {
+    @apply bg-cardbg border border-gold/30 rounded-lg p-4;
+  }
+
+  .card-fantasy-header {
+    @apply font-display text-gold text-sm uppercase tracking-wider mb-3 pb-2 border-b border-gold/20;
+  }
+
+  .gold-divider {
+    @apply border-t border-gold/20 my-4;
+  }
+
+  .stat-block {
+    @apply flex flex-col items-center justify-center;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-parchment font-display;
+  }
+
+  .stat-label {
+    @apply text-xs uppercase tracking-wider text-gold/70;
+  }
+
+  .stat-modifier {
+    @apply text-sm text-gold;
+  }
+
+  .ability-block {
+    @apply relative flex flex-col items-center justify-center p-3 bg-stone-800/50 border border-gold/30 rounded-lg min-w-[80px];
+  }
+
+  .hp-bar {
+    @apply h-3 rounded-full overflow-hidden bg-stone-700;
+  }
+
+  .hp-bar-fill {
+    @apply h-full rounded-full transition-all duration-300;
+  }
+
+  .proficiency-dot {
+    @apply w-3 h-3 rounded-full border border-gold/50 inline-block mr-2 flex-shrink-0;
+  }
+
+  .proficiency-dot.none {
+    @apply bg-transparent;
+  }
+
+  .proficiency-dot.half {
+    @apply bg-gold/30;
+  }
+
+  .proficiency-dot.proficient {
+    @apply bg-gold;
+  }
+
+  .proficiency-dot.expertise {
+    @apply bg-gold ring-2 ring-gold-light ring-offset-1 ring-offset-cardbg;
+  }
+
+  .badge {
+    @apply inline-block px-2 py-0.5 text-xs rounded-full bg-stone-700 text-parchment/80 border border-gold/20;
+  }
+
+  .badge-gold {
+    @apply inline-block px-2 py-0.5 text-xs rounded-full bg-gold/20 text-gold border border-gold/40;
+  }
+
+  .spell-slot {
+    @apply w-4 h-4 rounded-full border-2 border-gold/50 inline-block;
+  }
+
+  .spell-slot.available {
+    @apply bg-gold/70 border-gold;
+  }
+
+  .spell-slot.used {
+    @apply bg-transparent;
+  }
+}
