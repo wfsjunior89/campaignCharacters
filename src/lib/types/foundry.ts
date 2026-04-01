@@ -150,6 +150,8 @@ export interface FoundrySystem {
 export interface FoundryItemSystem {
   description?: { value?: string };
   levels?: number;
+  hitDice?: string; // e.g. "d10"
+  hd?: number;
   subclass?: { label?: string };
   level?: number;
   school?: string;

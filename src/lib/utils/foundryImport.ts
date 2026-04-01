@@ -59,12 +59,22 @@ export function importFromFoundry(raw: FoundryActor): Character {
 
   // --- Classes ---
   const classItems = items.filter(i => i.type === 'class');
-  const classes: CharacterClass[] = classItems.map(ci => ({
-    className: ci.name,
-    level: ci.system.levels ?? 1,
-    subclass: ci.system.subclass?.label ?? undefined,
-    hitDie: 8, // default; could parse from flags
-  }));
+  const classes: CharacterClass[] = classItems.map(ci => {
+    // Parse hit die from "d10" string or numeric hd field, fallback to class-based defaults
+    let hitDie = 8;
+    if (ci.system.hitDice) {
+      const parsed = parseInt(ci.system.hitDice.replace(/\D/g, ''), 10);
+      if (!isNaN(parsed)) hitDie = parsed;
+    } else if (ci.system.hd) {
+      hitDie = ci.system.hd;
+    }
+    return {
+      className: ci.name,
+      level: ci.system.levels ?? 1,
+      subclass: ci.system.subclass?.label ?? undefined,
+      hitDie,
+    };
+  });
   if (classes.length === 0) {
     classes.push({ className: 'Unknown', level: 1, hitDie: 8 });
   }
